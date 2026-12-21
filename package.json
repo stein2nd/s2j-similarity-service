@@ -1,6 +1,6 @@
 {
     "name": "s2j-similarity-service",
-    "version": "2.0.19",
+    "version": "2.0.20",
     "description": "A pure PHP library for semantic similarity detection",
     "type": "module",
     "author": "Koutarou ISHIKAWA",
@@ -34,14 +34,17 @@
     ],
     "main": "src/SimilarityService.php",
     "devDependencies": {
-        "@openapitools/openapi-generator-cli": "^2.42.2",
-        "@s2j/docs-linter": "^1.0.34",
+        "@openapitools/openapi-generator-cli": "^2.44.1",
+        "@s2j/docs-linter": "^1.0.41",
         "openapi-typescript": "^7.13.0",
-        "openapi-typescript-codegen": "^0.31.0",
+        "openapi-typescript-codegen": "^0.32.0",
         "openapi-zod-client": "^1.18.3"
     },
     "scripts": {
         "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/**/*.md",
+        "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
+        "version:check:lock": "node ./scripts/sync-package-lock-version.mjs --check",
+        "version:sync:lock": "node ./scripts/sync-package-lock-version.mjs",
         "lint:php": "composer lint:php",
         "phpstan": "composer phpstan",
         "phpcs": "composer phpcs",

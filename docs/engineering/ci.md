@@ -1,8 +1,8 @@
 # S2J Similarity Service - CI 品質ゲート
 
-## CI 品質ゲート方針
+## CI 品質ゲート方針 `{@ci:s-ci}`
 
-### 設計意図 (ゴール)
+### 設計意図 (ゴール) `{@ci:s-h002}`
 
 本リポジトリ全体について、品質保証、契約整合、回帰検知を自動化し、仕様と実装の乖離を継続的に防止します。
 
@@ -14,7 +14,7 @@
 * コード生成
 * TypeScript SDK
 
-### 設計方針 (規約)
+### 設計方針 (規約) `{@ci:s-h003}`
 
 * 品質ゲートは、CI 上で自動実行します。
 * 失敗時は、merge 不可とします。
@@ -24,7 +24,7 @@
 * TypeScript SDK は、独立ジョブとします。
 * 外部プロバイダ API 依存のテストは、CI に含めません。
 
-### 責務
+### 責務 `{@ci:s-h004}`
 
 CI の責務は、下記のとおりです。
 
@@ -36,7 +36,7 @@ CI の責務は、下記のとおりです。
 * TypeScript SDK 検証
 * 決定論的なリリースの安全性
 
-### 非責務
+### 非責務 `{@ci:s-h005}`
 
 CI の非責務は、下記のとおりです。
 
@@ -46,7 +46,7 @@ CI の非責務は、下記のとおりです。
 * デプロイのオーケストレーション
 * ブラウザー互換性の検証
 
-### 非対象 (Out of Scope)
+### 非対象 (Out of Scope) `{@ci:s-out-of-scope}`
 
 * プレビュー deployment
 * SaaS スモークテスト
@@ -55,9 +55,9 @@ CI の非責務は、下記のとおりです。
 * 負荷テスト
 * カオスエンジニアリング
 
-### CI マトリックス
+### CI マトリックス `{@ci:s-ci-2}`
 
-#### ジョブ1: PHP 品質
+#### ジョブ1: PHP 品質 `{@ci:s-php}`
 
 対象は、下記のとおりです。
 
@@ -79,7 +79,7 @@ composer run phpcbf
 composer run lint:php
 ```
 
-#### ジョブ2: WordPress 統合
+#### ジョブ2: WordPress 統合 `{@ci:s-wordpress}`
 
 対象は、下記のとおりです。
 
@@ -96,7 +96,7 @@ composer run lint:php
 * ステータス・コード
 * Retry-After
 
-#### ジョブ3: OpenAPI / コード生成
+#### ジョブ3: OpenAPI / コード生成 `{@ci:s-openapi}`
 
 対象は、下記のとおりです。
 
@@ -111,7 +111,7 @@ git diff --exit-code
 * 生成されたアーティファクトの一貫性
 * 決定論的ビルド
 
-#### ジョブ4: TypeScript SDK
+#### ジョブ4: TypeScript SDK `{@ci:s-typescript-sdk}`
 
 対象は、下記のとおりです。
 
@@ -121,7 +121,7 @@ npm run build -w @s2j/similarity-client
 npm run typecheck -w @s2j/similarity-client
 ```
 
-### CI で実行しないもの
+### CI で実行しないもの `{@ci:s-ci-3}`
 
 下記は、実行しません。
 
@@ -134,9 +134,9 @@ npm run typecheck -w @s2j/similarity-client
 * パフォーマンスベンチマーク
 * 負荷テスト
 
-## OpenAPI レスポンス契約検証 (JSON Schema 検証)
+## OpenAPI レスポンス契約検証 (JSON Schema 検証) `{@ci:s-openapi-json-schema}`
 
-### 設計意図 (ゴール)
+### 設計意図 (ゴール) `{@ci:s-h014}`
 
 WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレスポンス形式を継続的に満たしていることを CI 上で機械的に検証し、HTTP 契約 drift を早期検知します。
 
@@ -149,7 +149,7 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 * レスポンスのシリアライズ
 * エラーのマッピング
 
-### 設計方針 (規約)
+### 設計方針 (規約) `{@ci:s-h015}`
 
 * OpenAPI レスポンス契約は、CI 上で機械検証します。
 * 検証対象は、WordPress REST 統合テストの実レスポンスとします。
@@ -159,14 +159,14 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 * スキーマのカバレッジは、段階的に拡張します。
 * リクエストの検証とは、別品質ゲートとして扱います。
 
-### 設計原則
+### 設計原則 `{@ci:s-h016}`
 
 * OpenAPI が契約となる
 * WordPress のレスポンスは、準拠していることを証明しなければならない
 * 実際の HTTP レスポンスを検証する
 * 小規模から始め、安全に拡張する
 
-### 非対象 (Out of Scope)
+### 非対象 (Out of Scope) `{@ci:s-out-of-scope-2}`
 
 * OpenAPI の網羅的な検証
 * すべてのレスポンスの組み合わせ
@@ -175,7 +175,7 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 * 外部 API のレスポンス検証
 * 生成された SDK の検証
 
-### 責務
+### 責務 `{@ci:s-h018}`
 
 * HTTP 契約のドリフトを検出すること。
 * OpenAPI 契約の遵守を確認すること。
@@ -183,7 +183,7 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 * ErrorResponse 契約を検証すること。
 * WordPress REST アダプタの正確性を検証すること。
 
-### 非責務
+### 非責務 `{@ci:s-h019}`
 
 * ビジネスロジックの正確性
 * similarity アルゴリズムの正確性
@@ -192,7 +192,7 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 * ブラウザーの互換性
 * フロントエンド統合
 
-### 検証対象: Success response
+### 検証対象: Success response `{@ci:s-success-response}`
 
 * HTTP `200`
 * 主要なレスポンスフィールド
@@ -213,7 +213,7 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 }
 ```
 
-### 検証対象: Error response
+### 検証対象: Error response `{@ci:s-error-response}`
 
 * `ErrorResponse`
 * `error.type`
@@ -230,7 +230,7 @@ WordPress REST API Adapter の実装が、OpenAPI 契約で定義されたレス
 }
 ```
 
-### 実行経路
+### 実行経路 `{@ci:s-h022}`
 
 検証対象は、下記を通過した実レスポンスとします。モックレスポンスは、対象外とします。
 
@@ -243,7 +243,7 @@ flowchart TD
   E --> F["WP_REST_Response"]
 ```
 
-### 段階的な導入方針
+### 段階的な導入方針 `{@ci:s-h023}`
 
 初期導入は、小規模な範囲とし、下記を対象とします。
 
@@ -259,7 +259,7 @@ flowchart TD
 * 列挙型の対応範囲
 * スキーマの完全なカバー範囲
 
-### CI 統合
+### CI 統合 `{@ci:s-ci-4}`
 
 既存の CI ジョブ「WordPress 統合」に組み込みます。
 
@@ -276,7 +276,7 @@ WorDBless
 * `tests/Support/OpenApiResponseContractValidator.php` が `schema/openapi.yaml` の `#/components/schemas/*` を解決し、JSON Schema として検証に渡します。
 * `tests/Integration/WordPressRestAdapterIntegrationTest.php` が **POST `/v1/similarity` 相当** および **POST `/v1/embedding` 相当** の実レスポンスに対し、成功時はそれぞれ `SimilarityResponse` / `EmbeddingResponse`、ドメイン由来のエラーおよび入力検証エラー (**400**) は `ErrorResponse` を検証します (WordPress ネイティブの `WP_Error` 形のみの応答は、本節の OpenAPI `ErrorResponse` とは別形のため、対象外)。
 
-### 推奨実装
+### 推奨実装 `{@ci:s-h025}`
 
 [OpenAPI 契約の統合仕様](docs/contracts/openapi_spec.md) から schema を参照し、実レスポンスを検証します。
 
@@ -288,7 +288,7 @@ WorDBless
 
 本リポジトリでは、**JSON スキーマバリデータ** として `justinrainbow/json-schema`、OpenAPI YAML の読込に `symfony/yaml` (^6.4、PHP v8.0互換) を Composer `require-dev` しています。
 
-### CI マトリックス上の位置付け
+### CI マトリックス上の位置付け `{@ci:s-ci-5}`
 
 下記の理由から、「ジョブ2: WordPress 統合」に配置されます。
 
@@ -297,9 +297,9 @@ WorDBless
 
 ---
 
-## CI 品質ゲートの段階的な拡張方針
+## CI 品質ゲートの段階的な拡張方針 `{@ci:s-ci-6}`
 
-### 設計意図 (ゴール)
+### 設計意図 (ゴール) `{@ci:s-h028}`
 
 本プロジェクトの CI 品質ゲートについて、現在の実装規模、責務分離、実行コストを踏まえつつ、段階的に品質保証レベルを引き上げられる拡張方針を定義します。
 
@@ -312,7 +312,7 @@ WorDBless
 * 保守コスト
 * 契約 drift のリスク
 
-### 設計原則
+### 設計原則 `{@ci:s-h029}`
 
 * 品質ゲートは、製品の成熟度に応じて拡大すべきである
 * 理論上の完全性ではなく、実際のリスクを検証すべきである
@@ -320,7 +320,7 @@ WorDBless
 * WordPress との統合は、必須である
 * 外部プロバイダへの依存は、任意である
 
-### 設計方針 (規約)
+### 設計方針 (規約) `{@ci:s-h030}`
 
 * CI 品質ゲートは、段階的に拡張します。
 * 現時点で必須な品質ゲートと、将来的に導入可能な品質ゲートを明確に分離します。
@@ -330,7 +330,7 @@ WorDBless
 * 外部 API や不安定な外部環境に依存する品質ゲートは、標準採用しません。
 * 段階拡張は、[本仕様書](docs/engineering/ci.md) を唯一の正とします。
 
-### 責務
+### 責務 `{@ci:s-h031}`
 
 * CI 品質ゲートの成熟ロードマップを定義すること。
 * 必須 / 推奨 / 任意ゲートを分類すること。
@@ -339,7 +339,7 @@ WorDBless
 * 品質ゲートの過剰設計を防止すること。
 * 品質保証レベルを継続的に向上すること。
 
-### 非責務
+### 非責務 `{@ci:s-h032}`
 
 * 個別テスト実装詳細
 * コード生成の実装詳細
@@ -348,7 +348,7 @@ WorDBless
 * パッケージ依存関係ポリシー
 * デプロイのオーケストレーション
 
-### 非対象 (Out of Scope)
+### 非対象 (Out of Scope) `{@ci:s-out-of-scope-3}`
 
 * ブラウザー E2E
 * Playwright
@@ -361,7 +361,7 @@ WorDBless
 * 分散型の耐障害性テスト
 * 本番環境のモニタリング
 
-### CI マトリックスとの関係
+### CI マトリックスとの関係 `{@ci:s-ci-7}`
 
 本段階定義は、下記の CI マトリックスのジョブ構成と対応します。段階拡張に応じて、ジョブを追加・強化します。
 
@@ -370,11 +370,11 @@ WorDBless
 * ジョブ3: OpenAPI / コード生成
 * ジョブ4: TypeScript SDK
 
-### 段階定義: フェーズ1 (必須 / 基本品質ゲート)
+### 段階定義: フェーズ1 (必須 / 基本品質ゲート) `{@ci:s-h035}`
 
 実装の健全性と静的品質を担保するのが、目的です。
 
-#### PHP
+#### PHP `{@ci:s-php-2}`
 
 ```bash
 composer test
@@ -384,7 +384,7 @@ phpcs
 
 または `pint` を別方針として採用します。
 
-#### TypeScript SDK
+#### TypeScript SDK `{@ci:s-typescript-sdk-2}`
 
 ```bash
 pnpm build
@@ -398,7 +398,7 @@ pnpm typecheck
 * コーディング標準
 * ビルドの再現性
 
-### 段階定義: フェーズ2 (必須 / 統合品質ゲート)
+### 段階定義: フェーズ2 (必須 / 統合品質ゲート) `{@ci:s-h038}`
 
 下記を対象に、WordPress 実ランタイムとの統合整合を担保するのが、目的です。
 
@@ -420,7 +420,7 @@ pnpm typecheck
 * HTTP ステータス
 * Retry-After
 
-### 段階定義: フェーズ3 (推奨 / 契約品質ゲート)
+### 段階定義: フェーズ3 (推奨 / 契約品質ゲート) `{@ci:s-h039}`
 
 下記を対象に、OpenAPI 契約との整合を継続保証するのが、目的です。
 
@@ -428,14 +428,14 @@ pnpm typecheck
 * OpenAPI レスポンススキーマの検証
 * TypeScript SDK ユニットテスト
 
-#### コード生成の再現性
+#### コード生成の再現性 `{@ci:s-h040}`
 
 ```bash
 ./scripts/generate/all.zsh
 git diff --exit-code
 ```
 
-#### OpenAPI レスポンススキーマの検証
+#### OpenAPI レスポンススキーマの検証 `{@ci:s-openapi-2}`
 
 WordPress REST 統合テストの実レスポンスについて、下記を OpenAPI 由来 JSON Schema で機械検証します。
 
@@ -444,7 +444,7 @@ WordPress REST 統合テストの実レスポンスについて、下記を Open
 
 初期導入は、小さなスコープとします。
 
-#### TypeScript SDK ユニットテスト
+#### TypeScript SDK ユニットテスト `{@ci:s-typescript-sdk-3}`
 
 ```bash
 pnpm test -w @s2j/similarity-client
@@ -464,7 +464,7 @@ pnpm test -w @s2j/similarity-client
 * エラーの標準化
 * リクエストの構築
 
-### 段階定義: フェーズ4 (任意 / 高度品質ゲート)
+### 段階定義: フェーズ4 (任意 / 高度品質ゲート) `{@ci:s-h043}`
 
 下記は、導入候補です。実装成熟度、CI コスト、保守負荷を見て判断します。
 
@@ -475,9 +475,9 @@ pnpm test -w @s2j/similarity-client
 * パフォーマンスベンチマーク
 * パッケージパブリッシュの dry-run
 
-## ドキュメント品質ゲート
+## ドキュメント品質ゲート `{@ci:s-h044}`
 
-### 設計意図 (ゴール)
+### 設計意図 (ゴール) `{@ci:s-h045}`
 
 本プロジェクトの仕様書、README、設計文書を、実装コードと同等の品質対象として扱い、文書品質の継続的な維持を CI 上で保証します。
 
@@ -495,7 +495,7 @@ pnpm test -w @s2j/similarity-client
 * 任意実行
 * 人手レビュー依存
 
-### 設計方針 (規約)
+### 設計方針 (規約) `{@ci:s-h046}`
 
 * Markdown / documentation lint を、正式な CI 品質ゲートとします。
 * `README.md` および `docs/**` を品質対象とします。
@@ -506,14 +506,14 @@ pnpm test -w @s2j/similarity-client
 * ドキュメント品質を人手レビューのみに依存しません。
 * lint 失敗時は、merge 不可とします。
 
-### 設計原則
+### 設計原則 `{@ci:s-h047}`
 
 * ドキュメントは、製品であり、単なる解説ではない
 * ドキュメントの品質は、CI によって保証される
 * ローカルと CI のルールは、一致していなければならない
 * 変更されたドキュメントのみが、ドキュメントの lint をトリガーする
 
-### 責務
+### 責務 `{@ci:s-h048}`
 
 * Markdown 構文の品質
 * ドキュメントの一貫性
@@ -522,7 +522,7 @@ pnpm test -w @s2j/similarity-client
 * ローカル/CI ルールの整合性
 * ドキュメントのマージゲート適用
 
-### 非責務
+### 非責務 `{@ci:s-h049}`
 
 * 技術的な正確性の検証
 * アーキテクチャーの整合性
@@ -532,13 +532,13 @@ pnpm test -w @s2j/similarity-client
 * TypeScript の型安全性
 * コード生成の検証
 
-### 対象範囲
+### 対象範囲 `{@ci:s-h050}`
 
 * README.md
 * docs/**
 * *.md (必要に応じて拡張)
 
-### 対象外
+### 対象外 `{@ci:s-h051}`
 
 * vendor/
 * node_modules/
@@ -547,15 +547,15 @@ pnpm test -w @s2j/similarity-client
 
 code-generated Markdown を将来的に含める場合は、別途定義します。
 
-### lint ルール
+### lint ルール `{@ci:s-lint}`
 
 `@s2j/docs-linter` 経由 (たとえば `npm run lint:docs` または `pnpm lint:docs`) で実行します。
 
 実行方法は、リポジトリの package manager policy に従います。
 
-### CI 実行方針
+### CI 実行方針 `{@ci:s-ci-8}`
 
-#### 実行条件
+#### 実行条件 `{@ci:s-h054}`
 
 無関係な PHP / TS 変更で docs lint を毎回実行しないため、下記を対象に、変更時のみ実行します。
 
@@ -566,7 +566,7 @@ code-generated Markdown を将来的に含める場合は、別途定義しま�
 * pnpm-lock.yaml
 * @s2j/docs-linter config
 
-#### workflow
+#### workflow `{@ci:s-workflow}`
 
 たとえば、下記のような処理フローとなる `docs-lint` という名称で、専用 job または専用 workflow とします。
 
@@ -577,11 +577,11 @@ flowchart TD
   C --> D["lint:docs"]
 ```
 
-#### required check
+#### required check `{@ci:s-required-check}`
 
 「Merge Gate としてのドキュメント品質」を目的として、GitHub branch protection において required check とします。
 
-### ローカル実行
+### ローカル実行 `{@ci:s-h057}`
 
 下記目的のため、CI と同一コマンド (たとえば `npm run lint:docs` または `pnpm lint:docs`) をローカルで実行可能とします。
 
@@ -589,13 +589,13 @@ flowchart TD
 * コントリビューターへの、フィードバックの迅速化
 * CI の失敗の削減
 
-### `docs/engineering/ci.md` との関係
+### `docs/engineering/ci.md` との関係 `{@ci:s-docs-engineering-ci-md}`
 
 本品質ゲートは、CI 品質ゲートの一部です。
 
 CI Matrix 上は、独立 job (たとえば `job 5: documentation quality`) として扱っても良いし、軽量 job として既存 lint job に統合してもかまいません。
 
-### 完了条件 (100%)
+### 完了条件 (100%) `{@ci:s-h059}`
 
 下記を満たした時点で100%とします。
 

@@ -1,8 +1,8 @@
 # S2J Similarity Service - ドキュメンテーションガバナンス
 
-## README / 使用方法ドキュメント整合ポリシー
+## README / 使用方法ドキュメント整合ポリシー `{@documentation_governance:s-readme}`
 
-### 設計意図 (ゴール)
+### 設計意図 (ゴール) `{@documentation_governance:s-h002}`
 
 公開 API、実装、ユーザー向けドキュメントの整合を保証し、ユーザーが下記のいずれにおいても、入口、命名、利用手順で迷わない状態を実現します。
 
@@ -15,7 +15,7 @@
 * [READ ME](README.md)
 * [使用方法](docs/interfaces/usage_spec.md)
 
-### 設計方針 (規約)
+### 設計方針 (規約) `{@documentation_governance:s-h003}`
 
 * [READ ME](README.md) は、ユーザー向け最短導線とします。
 * [使用方法](docs/interfaces/usage_spec.md) は、詳細仕様とします。
@@ -27,7 +27,7 @@
 * TypeScript SDK は、PHP API と区別して記載します。
 * generated/internal API は、公開 API として案内しません。
 
-### 設計原則
+### 設計原則 `{@documentation_governance:s-h004}`
 
 ```plaintext
 README = shortest path
@@ -36,7 +36,7 @@ public API names are canonical
 implementation and docs must match
 ```
 
-### 責務
+### 責務 `{@documentation_governance:s-h005}`
 
 * 公開 API のドキュメントの一貫性
 * [READ ME](README.md) のクイックスタートの品質
@@ -44,14 +44,14 @@ implementation and docs must match
 * runtime エンドポイントの明確さ
 * 命名規則の一貫性
 
-### 非責務
+### 非責務 `{@documentation_governance:s-h006}`
 
 * generated code documentation
 * internal architecture exhaustiveness
 * implementation commentary
 * migration guide for removed APIs
 
-### README の責務
+### README の責務 `{@documentation_governance:s-readme-2}`
 
 [READ ME](README.md) は、ユーザー向け quick start とし、下記を含むこと。
 
@@ -65,7 +65,7 @@ implementation and docs must match
 * TypeScript SDK の使い方
 * ビルド / 検証コマンド
 
-### README の非責務
+### README の非責務 `{@documentation_governance:s-readme-3}`
 
 [READ ME](README.md) は、下記を含めません。
 
@@ -74,7 +74,7 @@ implementation and docs must match
 * 低レベルアダプタの内部構造
 * 網羅的な API リファレンス
 
-### usage_spec の責務
+### usage_spec の責務 `{@documentation_governance:s-usagespec}`
 
 [使用方法](docs/interfaces/usage_spec.md) は、詳細仕様とし、下記を含むこと。
 
@@ -85,7 +85,7 @@ implementation and docs must match
 * 応用例
 * TS SDK の詳細な例
 
-### usage_spec の非責務
+### usage_spec の非責務 `{@documentation_governance:s-usagespec-2}`
 
 [使用方法](docs/interfaces/usage_spec.md) は、下記を含めません。
 
@@ -93,16 +93,16 @@ implementation and docs must match
 * 過去の API エイリアス
 * 実験的な内部実装
 
-### 非対象 (Out of Scope)
+### 非対象 (Out of Scope) `{@documentation_governance:s-out-of-scope}`
 
 * 過去の API 互換性に関するドキュメント
 * 非推奨の名前空間のサポート
 * 自動生成された docs ポータル
 * Swagger UI の公開
 
-### 公開 API の正式入口
+### 公開 API の正式入口 `{@documentation_governance:s-api}`
 
-#### PHP API
+#### PHP API `{@documentation_governance:s-php-api}`
 
 正式入口は下記となり、[READ ME](README.md) / [使用方法](docs/interfaces/usage_spec.md) は、これを正式 API とします。
 
@@ -111,7 +111,7 @@ S2J\Similarity\SimilarityService
 S2J\Similarity\EmbeddingService
 ```
 
-#### Strategy
+#### Strategy `{@documentation_governance:s-strategy}`
 
 正式名称は下記となり、`provider` 等の旧用語は、正式 API 名称として使用しません。
 
@@ -122,7 +122,7 @@ ClaudeEmbeddingStrategy
 GeminiEmbeddingStrategy
 ```
 
-#### REST API
+#### REST API `{@documentation_governance:s-rest-api}`
 
 [READ ME](README.md) に必ず明記します。
 
@@ -140,7 +140,7 @@ POST /v1/embedding
 /wp-json/s2j/v1/embedding
 ```
 
-#### TypeScript SDK
+#### TypeScript SDK `{@documentation_governance:s-typescript-sdk}`
 
 正式入口は下記となり、generated raw client は、案内しません。
 
@@ -149,9 +149,9 @@ POST /v1/embedding
 createApiClient()
 ```
 
-### 実装済み
+### 実装済み `{@documentation_governance:s-h017}`
 
-#### README
+#### README `{@documentation_governance:s-readme-4}`
 
 下記は、整合済みです。
 
@@ -168,7 +168,7 @@ createApiClient()
 * build / `verify:codegen`
 * [READ ME](README.md) の Usage 見出し「OpenAIEmbeddingStrategy オプション」— `apiKey` / `defaultModel` / `endpoint` / `timeoutSeconds` を名前付き引数で列挙し、コード例と実装 (`OpenAIEmbeddingStrategy` コンストラクタ) が一致
 
-#### usage_spec
+#### usage_spec `{@documentation_governance:s-usagespec-3}`
 
 下記は、整合済みです。
 
@@ -180,8 +180,8 @@ createApiClient()
 * 擬似コードの分離
 * TS SDK の分離
 
-### 残事項
+### 残事項 `{@documentation_governance:s-h020}`
 
-#### 継続運用
+#### 継続運用 `{@documentation_governance:s-h021}`
 
 長文仕様である [使用方法](docs/interfaces/usage_spec.md) の細部レビューは、実装進行に伴い drift の可能性があるため、継続的に行います。

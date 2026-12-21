@@ -2,6 +2,20 @@
 
 ## unreleased
 
+## 2.0.20 - 2026-12-21
+
+### Added
+
+* `.cursor/rules/japanese-locale.mdc`: Cursor エージェント向け日本語ロケールルール (中国語・簡体字語彙の混入防止。README、`docs/**`、CHANGELOG 等)
+* `scripts/sync-package-lock-version.mjs` と npm `version:sync:lock` / `version:check:lock`: `package.json` の `version` を `package-lock.json` のルートバージョンに同期 (`--check` で差分のみ検証)
+* `scripts/apply-heading-tags.py` と npm `docs:heading-tags`: `docs_mod/**`・`docs/**` の ATX 見出しに `{@<doc>:s…}` 形式のタグを付与 (`CHANGELOG.md` は対象外。コードブロック内、各ファイル先頭見出しも対象外)
+
+### Changed
+
+* **repo**: `.gitignore`: ローカル向け `*.code-workspace` を除外し、共有 `.cursor/rules/**` を追跡対象に含める
+* **dev**: `@s2j/docs-linter` ^1.0.41、`package-lock.json`、`@openapitools/openapi-generator-cli` ^2.44.1、`openapi-typescript-codegen` ^0.32.0更新 (公開 API、`src/` 変更なし)
+* **dev**: 開発用 Composer ロックを更新 (`phpunit/phpunit` 12.5.50、`phpstan/phpstan` 2.4.0、`justinrainbow/json-schema` 6.16.0、`symfony/yaml` v6.4.51、等)
+
 ## 2.0.19 - 2026-11-20
 
 ### Changed

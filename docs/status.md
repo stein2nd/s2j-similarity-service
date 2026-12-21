@@ -6,7 +6,7 @@
 
 本ページは、現状の実装状況を「機能単位」で一覧化し、**実装を100%にするために仕様書で何を明確化すべきか** を示します。
 
-### 仕様書 (参照元)
+### 仕様書 (参照元) `{@status:s-h001}`
 
 * `README.md` (ユーザー向けの利用仕様)
 * `docs/core/similarity_spec.md` (類似度算出の仕様)
@@ -21,7 +21,7 @@
 
 ※ `docs_old/` 配下は「仕様執筆の参考資料」であり、**実装状況の評価・完了条件の根拠には使用しません。**
 
-### 機能一覧 (実装状況サマリー)
+### 機能一覧 (実装状況サマリー) `{@status:s-h002}`
 
 | 機能名 | 実装済み/未実装 | 実装％ | 完了条件 (実装％を100にするために仕様書で明確化すべき点) |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@
 | README / 使用方法ドキュメントの整合 (命名・例コード) | 実装済み | 100 | - **README.md**: PHP の `SimilarityService` / `EmbeddingService` / キャッシュは現行 `S2J\Similarity\...` で整合。**WordPress REST アダプタ**は論理パス・`/wp-json/s2j/v1/...`、`Routes::register`、Bearer、curl まで記載済み。**TypeScript SDK** は利用・ビルド・`verify:codegen` を記載済み。Usage の「OpenAIEmbeddingStrategy オプション」により、`OpenAIEmbeddingStrategy` の公開コンストラクタが **README・usage_spec・実装の三者で一致**。見出し「**ドキュメント Lint**」に **`npm run lint:docs`** のローカル実行手順を記載済み。<br>- **usage_spec.md**: 名前空間・コンストラクタ・例外・TS SDK 区分はコードベースと整合 (長文の細部は運用で継続レビュー)。追加の明確化なし |
 | ドキュメント Lint (Markdown・textlint / `@s2j/docs-linter` npm パッケージ) | 実装済み | 100 | - **規範**: **docs/engineering/ci.md** の見出し「**ドキュメント品質ゲート**」。`README.md` と **docs/** を CI 品質対象とし、ルールは **`@s2j/docs-linter`** を Single Source of Truth とする。ローカルと CI で同一コマンド (`npm run lint:docs`) を適用する。<br>- **ローカル**: **S2J Docs Linter** を npm パッケージ **`@s2j/docs-linter`** (`devDependencies`) として導入。**package.json** の `lint:docs` (`s2j-docs-linter ./README.md ./docs/**/*.md`)。ルート **`.textlintrc.json`** が `node_modules/@s2j/docs-linter/presets/base/.textlintrc.base.json` を extends し、プロジェクト固有 allowlist を上書き。**`.vscode/settings.json`** が `./.textlintrc.json` を参照 (エディター統合)。**`npm ci` / `npm install`** で依存が揃う。**README.md** 見出し「**ドキュメント Lint**」に CI と同一の **`npm run lint:docs`** 手順を記載済み。<br>- **CI**: `.github/workflows/ci.yml` の **docs-lint** ジョブ。`dorny/paths-filter@v3` により **`README.md` / `docs/**` / `package.json` / `package-lock.json` / `pnpm-lock.yaml` / `.textlintrc.json` / `.vscode/settings.json`** 変更時のみ `setup-node` **24** → `npm ci` → **`npm run lint:docs`**。対象外変更のみの PR ではスキップステップで成功終了。**`main` 上で CI 実行済み** (check 名 **`docs-lint`**)。<br>- **branch protection**: **`main`** の required status checks に **`docs-lint`** を含む全 CI ジョブ (**php-quality** / **wordpress-integration** / **openapi-codegen** / **typescript-sdk** / **docs-lint**) を設定済み。<br>- **完了条件 (100%)** (**ci.md** 同見出し「完了条件 (100%)」): 品質ゲート方針の明文化、**docs-lint** ジョブ、paths-filter による対象変更時のみ実行、checkout / Node / dependency install / **`lint:docs`**、branch protection の required check、**README.md** へのローカル実行手順 — **いずれも達成済み**。追加の明確化なし |
 
-### 補足 (現行コードから見える前提)
+### 補足 (現行コードから見える前提) `{@status:s-h003}`
 
 * 本リポジトリは **「純粋な PHP ライブラリ」** としては主要機能が実装済み (類似度計算、Embedding、バッチ、キャッシュ、基本エラー)。
 * 公開 API は `S2J\Similarity\...` に統一され、`S2J\SimilarityService\...` (旧 API) は削除済みです (Composer の autoload に過去互換の接頭辞が残っていても、旧クラスは提供しません)。
@@ -58,7 +58,7 @@
 * **CI の将来フェーズ**および**生成 PHP DTO の品質・整形**は、それぞれ **docs/engineering/ci.md** の「**CI 品質ゲートの段階的な拡張方針**」と **docs/engineering/codegen_pipeline.md** の「**生成 PHP DTO の品質・整形ポリシー**」で仕様化済みですが、現行ワークフロー・lint 設定には**未実装**です。
 * OpenAPI には `ErrorResponse` まで定義済みです。**HTTP レスポンスの JSON Schema 機械検証**は **WordPress 統合** で実施済み (詳細は上表「**OpenAPI レスポンス契約検証**」)。**`/v1/similarity` と `/v1/embedding` の成功・代表的な `ErrorResponse` (embedding の検証 **400** を含む)** は初期スコープに含みます。**レスポンスヘッダー** や **スキーマの完全カバー** は **docs/engineering/ci.md** の段階的導入に委ねます。
 
-### Backlog
+### Backlog `{@status:s-backlog}`
 
 仕様書に方針・完了条件が定義されているが、現行コード・CI・配布物には **未反映** の項目です。優先度は、各仕様書の段階定義に従います。
 

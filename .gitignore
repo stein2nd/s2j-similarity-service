@@ -65,3 +65,12 @@ Thumbs.db
 /packages/ts-client/dist/
 
 # tools/generated/ts はリポジトリ管理し CI で再現性を検証する (Composer dist からは .gitattributes で除外)
+
+# Cursor / VS Code workspace (local)
+*.code-workspace
+
+# Editor / agent (local only; shared project rules under .cursor/rules/)
+!.cursor
+!.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
